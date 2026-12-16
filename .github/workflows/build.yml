@@ -1,0 +1,31 @@
+name: Build Joks Xtream IPA
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project
+        run: xcodegen generate
+
+      - name: Build IPA
+        run: |
+          mkdir -p build
+          xcodebuild -project JoksXtream.xcodeproj -scheme JoksXtream -sdk iphoneos -configuration Release -archivePath build/Joks.xcarchive archive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+          mkdir -p Payload
+          cp -r build/Joks.xcarchive/Products/Applications/JoksXtream.app Payload/
+          zip -r JoksXtream.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: JoksXtream-IPA
+          path: JoksXtream.ipa
