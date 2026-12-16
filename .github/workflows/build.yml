@@ -21,7 +21,7 @@ jobs:
           mkdir -p build
           xcodebuild -project JoksXtream.xcodeproj -scheme JoksXtream -sdk iphoneos -configuration Release -archivePath build/Joks.xcarchive archive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
           mkdir -p Payload
-          cp -r build/Joks.xcarchive/Products/Applications/JoksXtream.app Payload/
+          cp -r build/Joks.xcarchive/Products/Applications/*.app Payload/
           zip -r JoksXtream.ipa Payload
 
       - name: Upload IPA
