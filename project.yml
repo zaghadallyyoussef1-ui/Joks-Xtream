@@ -15,3 +15,11 @@ targets:
       IPHONEOS_DEPLOYMENT_TARGET: "15.0"
       TARGETED_DEVICE_FAMILY: "1,2"
       CODE_SIGNING_ALLOWED: "NO"
+      GENERATE_INFOPLIST_FILE: "YES"
+      INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+      INFOPLIST_KEY_UIApplicationSceneManifest_Generation: "YES"
+    info:
+      properties:
+        UILaunchStoryboardName: ""
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
