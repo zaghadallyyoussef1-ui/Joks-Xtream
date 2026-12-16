@@ -1,6 +1,14 @@
 import SwiftUI
 import AVKit
 
+@main
+struct JoksXtreamApp: App {
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+        }
+    }
+}
 // MARK: - Joks Xtream Models
 struct JoksCategory: Identifiable, Decodable, Hashable {
     var id: String { category_id }
