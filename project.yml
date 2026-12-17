@@ -1,20 +1,20 @@
 name: JoksXtream
-options:
-  bundleIdPrefix: com.joks
 targets:
   JoksXtream:
     type: application
     platform: iOS
     deploymentTarget: "15.0"
     sources:
-      - ContentView.swift
+      - path: JoksXtream
+    info:
+      properties:
+        CFBundleDisplayName: JOKS UNIVERSAL
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+          NSAllowsLocalNetworking: true
     settings:
-      PRODUCT_BUNDLE_IDENTIFIER: com.joks.xtream
-      PRODUCT_NAME: Joks Xtream
-      SWIFT_VERSION: "5.0"
-      IPHONEOS_DEPLOYMENT_TARGET: "15.0"
-      TARGETED_DEVICE_FAMILY: "1,2"
-      CODE_SIGNING_ALLOWED: "NO"
-      GENERATE_INFOPLIST_FILE: "YES"
-      INFOPLIST_KEY_NSAppTransportSecurity:
-        NSAllowsArbitraryLoads: true
+      base:
+        SWIFT_VERSION: "5.0"
+        PRODUCT_BUNDLE_IDENTIFIER: com.joks.xtream
