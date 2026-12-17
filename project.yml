@@ -5,9 +5,7 @@ targets:
     platform: iOS
     deploymentTarget: "15.0"
     sources:
-      - path: .
-        excludes:
-          - ".github"
+      - path: ContentView.swift
     info:
       properties:
         CFBundleDisplayName: JOKS UNIVERSAL
