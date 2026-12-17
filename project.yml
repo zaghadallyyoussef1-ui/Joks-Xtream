@@ -5,7 +5,9 @@ targets:
     platform: iOS
     deploymentTarget: "15.0"
     sources:
-      - path: JoksXtream
+      - path: .
+        excludes:
+          - ".github"
     info:
       properties:
         CFBundleDisplayName: JOKS UNIVERSAL
